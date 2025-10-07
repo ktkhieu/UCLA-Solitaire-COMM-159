@@ -1,0 +1,679 @@
+/* UCLA Solitaire - Stylesheet */
+/* Primary Colors: UCLA Blue (#2D68C4) and UCLA Gold (#FFB81C) */
+
+:root {
+    --ucla-blue: #2D68C4;
+    --ucla-dark-blue: #1e4a8a;
+    --ucla-gold: #FFB81C;
+    --ucla-light-gold: #ffd666;
+    --card-width: 80px;
+    --card-height: 112px;
+    --card-radius: 8px;
+    --pile-spacing: 12px;
+    --tableau-offset: 28px;
+    --transition-speed: 0.2s;
+    --bg-gradient: linear-gradient(135deg, #1e3a8a 0%, #2D68C4 50%, #3b82f6 100%);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* Game Container */
+.game-container {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Header */
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 15px 25px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.game-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--ucla-gold);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.bruin-spirit {
+    font-size: 18px;
+    color: white;
+    opacity: 0.9;
+}
+
+.header-center {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.game-stats {
+    display: flex;
+    gap: 30px;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stat-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.8;
+    margin-bottom: 4px;
+}
+
+.stat-value {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--ucla-gold);
+}
+
+.header-right {
+    display: flex;
+    gap: 10px;
+}
+
+/* Buttons */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-speed);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-primary {
+    background: var(--ucla-gold);
+    color: var(--ucla-dark-blue);
+}
+
+.btn-primary:hover {
+    background: var(--ucla-light-gold);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 184, 28, 0.4);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.btn-secondary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-large {
+    padding: 15px 40px;
+    font-size: 18px;
+}
+
+/* Game Board */
+.game-board {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+/* Top Row */
+.top-row {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--pile-spacing);
+}
+
+.left-section {
+    display: flex;
+    gap: var(--pile-spacing);
+}
+
+.foundation-section {
+    display: flex;
+    gap: var(--pile-spacing);
+}
+
+/* Tableau Section */
+.tableau-section {
+    display: flex;
+    gap: var(--pile-spacing);
+    justify-content: center;
+}
+
+/* Piles */
+.pile {
+    width: var(--card-width);
+    min-height: var(--card-height);
+    border-radius: var(--card-radius);
+    position: relative;
+}
+
+.stock-pile, .foundation-pile, .waste-pile {
+    border: 2px dashed rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.stock-pile:hover {
+    border-color: var(--ucla-gold);
+    cursor: pointer;
+}
+
+.tableau-pile {
+    border: 2px dashed transparent;
+    min-height: 140px;
+}
+
+.tableau-pile.drag-over {
+    border-color: var(--ucla-gold);
+    background: rgba(255, 184, 28, 0.1);
+}
+
+.foundation-pile.drag-over {
+    border-color: var(--ucla-gold);
+    background: rgba(255, 184, 28, 0.1);
+}
+
+/* Pile Placeholder */
+.pile-placeholder {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.suit-symbol {
+    font-size: 40px;
+    opacity: 0.3;
+}
+
+.foundation-pile[data-suit="hearts"] .suit-symbol,
+.foundation-pile[data-suit="diamonds"] .suit-symbol {
+    color: #ef4444;
+}
+
+.foundation-pile[data-suit="clubs"] .suit-symbol,
+.foundation-pile[data-suit="spades"] .suit-symbol {
+    color: #1f2937;
+}
+
+/* Cards */
+.card {
+    width: var(--card-width);
+    height: var(--card-height);
+    position: absolute;
+    border-radius: var(--card-radius);
+    cursor: pointer;
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+
+.card.dragging {
+    opacity: 0.7;
+    transform: scale(1.05);
+    z-index: 1000 !important;
+    cursor: grabbing;
+}
+
+.card-back {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--ucla-blue) 0%, var(--ucla-dark-blue) 100%);
+    border-radius: var(--card-radius);
+    border: 2px solid var(--ucla-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-back::before {
+    content: 'UCLA';
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--ucla-gold);
+    letter-spacing: 2px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.card-back::after {
+    content: '';
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border: 3px solid var(--ucla-gold);
+    border-radius: 50%;
+    opacity: 0.3;
+}
+
+.card-face {
+    width: 100%;
+    height: 100%;
+    background: white;
+    border-radius: var(--card-radius);
+    border: 2px solid #e5e7eb;
+    display: flex;
+    flex-direction: column;
+    padding: 6px;
+    position: relative;
+}
+
+.card-rank {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.card-suit {
+    font-size: 16px;
+    line-height: 1;
+}
+
+.card-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 36px;
+}
+
+.card-bottom {
+    position: absolute;
+    bottom: 6px;
+    right: 6px;
+    transform: rotate(180deg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.card.red {
+    color: #ef4444;
+}
+
+.card.black {
+    color: #1f2937;
+}
+
+/* Card positioning in piles */
+.stock-pile .card,
+.waste-pile .card,
+.foundation-pile .card {
+    top: 0;
+    left: 0;
+}
+
+.waste-pile .card {
+    position: absolute;
+}
+
+.waste-pile .card:nth-last-child(3) {
+    transform: translateX(-20px);
+    z-index: 1;
+}
+
+.waste-pile .card:nth-last-child(2) {
+    transform: translateX(-10px);
+    z-index: 2;
+}
+
+.waste-pile .card:nth-last-child(1) {
+    transform: translateX(0);
+    z-index: 3;
+}
+
+/* Tableau card stacking */
+.tableau-pile .card {
+    left: 0;
+}
+
+/* Win Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-content {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    animation: slideUp 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.ucla-celebration {
+    background: linear-gradient(135deg, var(--ucla-blue) 0%, var(--ucla-dark-blue) 100%);
+    color: white;
+}
+
+.celebration-header h2 {
+    font-size: 48px;
+    color: var(--ucla-gold);
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.ucla-cheer {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 30px;
+}
+
+.celebration-stats {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    margin-bottom: 30px;
+}
+
+.celebration-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.celebration-label {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.9;
+    margin-bottom: 8px;
+}
+
+.celebration-value {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--ucla-gold);
+}
+
+/* Animations */
+@keyframes cardFlip {
+    0% { transform: rotateY(0deg); }
+    50% { transform: rotateY(90deg); }
+    100% { transform: rotateY(0deg); }
+}
+
+.card.flipping {
+    animation: cardFlip 0.4s ease;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    :root {
+        --card-width: 60px;
+        --card-height: 84px;
+        --pile-spacing: 8px;
+        --tableau-offset: 22px;
+    }
+
+    .game-header {
+        padding: 12px 15px;
+    }
+
+    .game-title {
+        font-size: 22px;
+    }
+
+    .bruin-spirit {
+        font-size: 14px;
+    }
+
+    .game-stats {
+        gap: 20px;
+    }
+
+    .stat-value {
+        font-size: 20px;
+    }
+
+    .btn {
+        padding: 8px 14px;
+        font-size: 12px;
+    }
+
+    .btn svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .game-board {
+        padding: 20px;
+        gap: 30px;
+    }
+
+    .card-rank {
+        font-size: 14px;
+    }
+
+    .card-suit {
+        font-size: 12px;
+    }
+
+    .card-center {
+        font-size: 28px;
+    }
+
+    .card-back::before {
+        font-size: 16px;
+    }
+
+    .celebration-header h2 {
+        font-size: 36px;
+    }
+
+    .ucla-cheer {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    :root {
+        --card-width: 50px;
+        --card-height: 70px;
+        --pile-spacing: 6px;
+        --tableau-offset: 18px;
+    }
+
+    body {
+        padding: 10px;
+    }
+
+    .game-container {
+        gap: 12px;
+    }
+
+    .game-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .header-left,
+    .header-center,
+    .header-right {
+        justify-content: center;
+    }
+
+    .game-title {
+        font-size: 20px;
+    }
+
+    .game-board {
+        padding: 15px;
+        gap: 20px;
+    }
+
+    .top-row {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .left-section,
+    .foundation-section {
+        justify-content: center;
+    }
+
+    .tableau-section {
+        gap: 4px;
+    }
+
+    .card-rank {
+        font-size: 12px;
+    }
+
+    .card-suit {
+        font-size: 10px;
+    }
+
+    .card-center {
+        font-size: 20px;
+    }
+
+    .card-back::before {
+        font-size: 12px;
+    }
+
+    .card-back::after {
+        width: 40px;
+        height: 40px;
+    }
+
+    .modal-content {
+        padding: 25px;
+    }
+
+    .celebration-header h2 {
+        font-size: 28px;
+    }
+
+    .celebration-stats {
+        gap: 30px;
+    }
+
+    .celebration-value {
+        font-size: 28px;
+    }
+}
+
+/* Touch improvements */
+@media (hover: none) {
+    .card:hover {
+        transform: none;
+        box-shadow: none;
+    }
+
+    .card:active {
+        transform: scale(0.98);
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

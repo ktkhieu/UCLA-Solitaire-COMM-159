@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>UCLA Solitaire - Go Bruins!</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Header -->
+        <header class="game-header">
+            <div class="header-left">
+                <h1 class="game-title">UCLA Solitaire</h1>
+                <span class="bruin-spirit">Go Bruins! 🐻</span>
+            </div>
+            <div class="header-center">
+                <div class="game-stats">
+                    <div class="stat">
+                        <span class="stat-label">Time</span>
+                        <span class="stat-value" id="timer">0:00</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Moves</span>
+                        <span class="stat-value" id="moves">0</span>
+                    </div>
+                </div>
+            </div>
+            <div class="header-right">
+                <button id="undo-btn" class="btn btn-secondary" title="Undo (Ctrl+Z)">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 7v6h6M21 17a9 9 0 00-9-9 9 9 0 00-7 3.3"/>
+                    </svg>
+                    Undo
+                </button>
+                <button id="new-game-btn" class="btn btn-primary">New Game</button>
+            </div>
+        </header>
+
+        <!-- Game Board -->
+        <div class="game-board">
+            <!-- Top Row: Stock, Waste, and Foundation Piles -->
+            <div class="top-row">
+                <div class="left-section">
+                    <div id="stock-pile" class="pile stock-pile" data-pile="stock"></div>
+                    <div id="waste-pile" class="pile waste-pile" data-pile="waste"></div>
+                </div>
+                <div class="foundation-section">
+                    <div id="foundation-0" class="pile foundation-pile" data-pile="foundation" data-index="0" data-suit="hearts">
+                        <div class="pile-placeholder">
+                            <span class="suit-symbol">♥</span>
+                        </div>
+                    </div>
+                    <div id="foundation-1" class="pile foundation-pile" data-pile="foundation" data-index="1" data-suit="diamonds">
+                        <div class="pile-placeholder">
+                            <span class="suit-symbol">♦</span>
+                        </div>
+                    </div>
+                    <div id="foundation-2" class="pile foundation-pile" data-pile="foundation" data-index="2" data-suit="clubs">
+                        <div class="pile-placeholder">
+                            <span class="suit-symbol">♣</span>
+                        </div>
+                    </div>
+                    <div id="foundation-3" class="pile foundation-pile" data-pile="foundation" data-index="3" data-suit="spades">
+                        <div class="pile-placeholder">
+                            <span class="suit-symbol">♠</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tableau Piles -->
+            <div class="tableau-section">
+                <div id="tableau-0" class="pile tableau-pile" data-pile="tableau" data-index="0"></div>
+                <div id="tableau-1" class="pile tableau-pile" data-pile="tableau" data-index="1"></div>
+                <div id="tableau-2" class="pile tableau-pile" data-pile="tableau" data-index="2"></div>
+                <div id="tableau-3" class="pile tableau-pile" data-pile="tableau" data-index="3"></div>
+                <div id="tableau-4" class="pile tableau-pile" data-pile="tableau" data-index="4"></div>
+                <div id="tableau-5" class="pile tableau-pile" data-pile="tableau" data-index="5"></div>
+                <div id="tableau-6" class="pile tableau-pile" data-pile="tableau" data-index="6"></div>
+            </div>
+        </div>
+
+        <!-- Win Modal -->
+        <div id="win-modal" class="modal">
+            <div class="modal-content ucla-celebration">
+                <div class="celebration-header">
+                    <h2>Victory! 🎉</h2>
+                    <p class="ucla-cheer">Go Bruins!</p>
+                </div>
+                <div class="celebration-stats">
+                    <div class="celebration-stat">
+                        <span class="celebration-label">Time</span>
+                        <span class="celebration-value" id="final-time">0:00</span>
+                    </div>
+                    <div class="celebration-stat">
+                        <span class="celebration-label">Moves</span>
+                        <span class="celebration-value" id="final-moves">0</span>
+                    </div>
+                </div>
+                <button id="new-game-modal-btn" class="btn btn-primary btn-large">Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/game.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/dragdrop.js"></script>
+</body>
+</html>
